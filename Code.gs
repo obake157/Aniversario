@@ -36,7 +36,7 @@ function doPost(e) {
   const p = (e && e.parameter) || {};
   const nome = String(p.nome || '').trim(), presenca = p.presenca;
   const telefone = normalizarWhatsApp(p.whatsapp);
-  if (Date.now() >= Date.parse('2026-12-27T11:00:00-03:00')) return resposta('Prazo encerrado.');
+  if (Date.now() >= Date.parse('2026-12-16T17:00:00-03:00')) return resposta('Prazo encerrado.');
   const adultos = presenca === 'Não' ? 0 : Number(p.adultos);
   const criancas = presenca === 'Não' ? 0 : Number(p.criancas);
   const total = adultos + criancas;
@@ -44,7 +44,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);
-    if (Date.now() >= Date.parse('2026-12-27T11:00:00-03:00')) return resposta('Prazo encerrado.');
+    if (Date.now() >= Date.parse('2026-12-16T17:00:00-03:00')) return resposta('Prazo encerrado.');
     const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
     const r = ss.getSheetByName('Respostas');
     if (r.getRange('G1').getValue() !== 'WhatsApp') return resposta('Sistema em atualização. Tente novamente.');
